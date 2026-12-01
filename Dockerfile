@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.24.4 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.11 AS builder
 ENV SRC=github.com/segmentio/topicctl
 ENV CGO_ENABLED=0
 
