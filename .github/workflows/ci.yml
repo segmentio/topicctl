@@ -31,7 +31,7 @@ jobs:
   test270:
     runs-on: ubuntu-latest
     container:
-      image: cimg/go:1.24.4
+      image: cimg/go:1.26.11
       env:
         GO111MODULE: "on"
         KAFKA_TOPICS_TEST_ZK_ADDR: zookeeper:2181
@@ -147,7 +147,7 @@ jobs:
   test360:
     runs-on: ubuntu-latest
     container:
-      image: cimg/go:1.24.4
+      image: cimg/go:1.26.11
       env:
         GO111MODULE: "on"
         KAFKA_TOPICS_TEST_ZK_ADDR: zookeeper:2181
