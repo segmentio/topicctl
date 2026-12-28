@@ -192,6 +192,20 @@ func TestSettingsToConfigEntries(t *testing.T) {
 	assert.Error(t, err)
 }
 
+func TestFloatSettingsKeepPrecision(t *testing.T) {
+	settings := TopicSettings{"min.cleanable.dirty.ratio": 0.001}
+
+	value, err := settings.GetValueStr("min.cleanable.dirty.ratio")
+	require.NoError(t, err)
+	assert.Equal(t, "0.001", value)
+
+	diffKeys, _, err := settings.ConfigMapDiffs(
+		map[string]string{"min.cleanable.dirty.ratio": "0.001"},
+	)
+	require.NoError(t, err)
+	assert.Empty(t, diffKeys)
+}
+
 func TestConfigMapDiffs(t *testing.T) {
 	settings := TopicSettings{
 		"cleanup.policy": "compact",

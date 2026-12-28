@@ -490,14 +490,14 @@ func interfaceToString(v interface{}) (string, error) {
 			return strconv.FormatInt(int64(t), 10), nil
 		}
 
-		return strconv.FormatFloat(float64(t), 'f', 2, 32), nil
+		return strconv.FormatFloat(float64(t), 'f', -1, 32), nil
 	case float64:
 		if t == float64(int64(t)) {
 			// Treat this value as an int
 			return strconv.FormatInt(int64(t), 10), nil
 		}
 
-		return strconv.FormatFloat(t, 'f', 2, 64), nil
+		return strconv.FormatFloat(t, 'f', -1, 64), nil
 	case int:
 		return strconv.FormatInt(int64(t), 10), nil
 	case int64:
