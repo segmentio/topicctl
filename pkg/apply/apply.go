@@ -295,8 +295,7 @@ func (t *TopicApplier) checkExistingState(
 					return err
 				} else if !ok {
 					log.Info("Skipping removal")
-				}
-				if err := t.removeThottles(ctx, true, nil); err != nil {
+				} else if err := t.removeThottles(ctx, true, nil); err != nil {
 					return err
 				}
 			}
