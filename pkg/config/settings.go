@@ -440,6 +440,11 @@ func (t TopicSettings) ReduceRetentionDrop(
 		return false, err
 	}
 
+	if setRetentionMs < 0 {
+		// Unlimited retention, so this is never a drop
+		return false, nil
+	}
+
 	maxDropMs := retentionDropStepDuration.Milliseconds()
 
 	if currRetentionMs-setRetentionMs > maxDropMs {
