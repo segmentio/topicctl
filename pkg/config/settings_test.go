@@ -316,6 +316,22 @@ func TestReduceRetentionDrop(t *testing.T) {
 			expectedNewRetentionMs: "5900",
 		},
 		{
+			description: "increase to unlimited",
+			settings: TopicSettings{
+				"other.key":    "other.value",
+				"retention.ms": -1,
+				"another.key":  "another.value",
+			},
+			configMap: map[string]string{
+				"retention.ms": "6000",
+				"other.key":    "other.value",
+			},
+			dropDuration:           100 * time.Millisecond,
+			errExpected:            false,
+			expectedReduce:         false,
+			expectedNewRetentionMs: "-1",
+		},
+		{
 			description: "no existing retention",
 			settings: TopicSettings{
 				"other.key":    "other.value",
